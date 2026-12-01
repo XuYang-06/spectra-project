@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="SPECTRA localizes the parts of a 3D object that support a requested action, using a point cloud and a language query.">
+  <link rel="canonical" href="https://xuyang-06.github.io/spectra-project/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SPECTRA: State-Conditioned Surface Transport for 3D Affordance Localization">
+  <meta property="og:description" content="Where on a 3D object can you perform an action? Explore pointwise predictions from SPECTRA on real test examples.">
+  <meta property="og:url" content="https://xuyang-06.github.io/spectra-project/">
+  <meta property="og:image" content="https://xuyang-06.github.io/spectra-project/assets/922-spectra.webp">
+  <meta property="og:image:width" content="850">
+  <meta property="og:image:height" content="682">
+  <meta property="og:image:alt" content="A top view of a vase rendered as a point cloud, with SPECTRA highlighting the interior for the action contain.">
+  <title>SPECTRA — State-Conditioned Surface Transport for 3D Affordance Localization</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#top" aria-label="SPECTRA home"><span class="point-mark" aria-hidden="true"></span>SPECTRA</a>
+    <nav aria-label="Research project"><a href="#examples">Examples</a><a href="#method">Method</a><a href="#results">Results</a></nav>
+  </header>
+  <main id="content" class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="status"><span aria-hidden="true"></span>Under review</p>
+        <h1>SPECTRA<span class="full-title"><span class="sr-only">: </span>State-Conditioned Surface Transport for 3D Affordance Localization</span></h1>
+        <p class="intro">Which part of a hat can you grasp? Which part of a vase holds its contents? Given an object point cloud and a language query, SPECTRA maps where the requested action can take place.</p>
+        <p class="authors"><span>Yang Xu</span><span>Yanbo Mao</span><span>Bin Wu</span><span>Meibao Yao</span></p>
+        <p class="affiliation">Jilin University</p>
+      </div>
+      <figure class="viewer" id="examples" aria-labelledby="viewer-heading">
+        <div class="viewer-head">
+          <h2 id="viewer-heading">Pointwise responses</h2>
+          <label class="case-control" hidden><span class="sr-only">Choose a PIAD test example</span>
+            <select id="case-selection">
+              <option value="922">Seen vase · contain</option>
+              <option value="172">Unseen vase · contain</option>
+              <option value="751">Seen hat · grasp</option>
+            </select>
+          </label>
+        </div>
+        <div class="stage">
+          <img id="case-image" src="assets/922-spectra.webp" alt="SPECTRA highlights the interior of a vase for the action contain." width="850" height="682" fetchpriority="high">
+        </div>
+        <div class="view-controls" hidden>
+          <fieldset class="modes"><legend class="sr-only">Shown response</legend>
+            <label><input type="radio" name="mode" value="spectra" checked><span>SPECTRA</span></label>
+            <label><input type="radio" name="mode" value="geal"><span>GEAL</span></label>
+            <label><input type="radio" name="mode" value="gt"><span>Ground truth</span></label>
+          </fieldset>
+        </div>
+        <figcaption>
+          <p id="case-caption" aria-live="polite">PIAD Seen · Vase · 2,048 points. SPECTRA example aIoU 57.18%.</p>
+          <span class="scale" aria-label="Point response from low (gray) to high (red)">Low <i aria-hidden="true"></i> High</span>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="section method" id="method" aria-labelledby="method-heading">
+      <div class="section-intro">
+        <h2 id="method-heading">Method</h2>
+        <div class="explanation">
+          <p>The same surface can serve different purposes. A laptop screen displays information, while its keyboard accepts commands. SPECTRA uses the request to decide how neighboring points should exchange features.</p>
+          <p>At each of three steps, a shared controller reads the query and the current point features, refreshes the symmetric coupling weights, and propagates features over nearby surface points. A tangent-informed update feeds the next step. During training, overlap at multiple thresholds teaches the model to recover the full actionable region, while level-set fidelity fits the continuous response.</p>
+        </div>
+      </div>
+      <figure class="architecture">
+        <a class="diagram" href="assets/architecture.webp" aria-label="Open the model architecture at full resolution"><img loading="lazy" src="assets/architecture.webp" alt="SPECTRA architecture. Point and language encoders feed three shared transport and reaction updates before a multiscale decoder predicts the affordance field." width="2100" height="1288"></a>
+        <figcaption><span>Model architecture</span><a href="assets/architecture.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
+    <section class="section results" id="results" aria-labelledby="results-heading">
+      <div class="results-copy">
+        <h2 id="results-heading">Benchmark results</h2>
+        <p>SPECTRA improves test aIoU by <strong>4.01 to 5.94 percentage points</strong> over released GEAL across the four LASO and PIAD settings.</p>
+        <p>Each SPECTRA result uses one run and checkpoint selected by validation aIoU. Both methods share the same evaluator. aIoU averages overlap across 20 prediction thresholds.</p>
+      </div>
+      <table>
+        <caption>Test aIoU (%) <span>Higher is better ↑</span></caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">GEAL</th><th scope="col" class="ours">SPECTRA</th><th scope="col">Gain (pp)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">LASO Seen</th><td>22.47</td><td class="ours">28.41</td><td>+5.94</td></tr>
+          <tr><th scope="row">LASO Unseen</th><td>17.55</td><td class="ours">21.89</td><td>+4.34</td></tr>
+          <tr><th scope="row">PIAD Seen</th><td>23.92</td><td class="ours">29.31</td><td>+5.39</td></tr>
+          <tr><th scope="row">PIAD Unseen</th><td>9.14</td><td class="ours">13.15</td><td>+4.01</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="wrap"><span>SPECTRA <span class="footer-divider" aria-hidden="true">/</span> Jilin University</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
