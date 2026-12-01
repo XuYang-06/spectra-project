@@ -11,24 +11,24 @@
   <meta property="og:url" content="https://xuyang-06.github.io/spectra-project/">
   <meta property="og:title" content="SPECTRA: State-Conditioned Surface Transport for 3D Affordance Localization">
   <meta property="og:description" content="Language-guided 3D affordance localization on LASO and PIAD.">
-  <meta property="og:image" content="https://xuyang-06.github.io/spectra-project/assets/hero-field.webp">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="820">
-  <meta property="og:image:alt" content="A point cloud with its predicted actionable surface highlighted.">
+  <meta property="og:image" content="https://xuyang-06.github.io/spectra-project/assets/film/spectra-loop.webp">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="760">
+  <meta property="og:image:alt" content="A SPECTRA point cloud highlights the brim of a hat for grasp.">
   <title>SPECTRA: State-Conditioned Surface Transport for 3D Affordance Localization</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preload" as="image" href="assets/hero-field.webp">
+  <link rel="preload" as="image" href="assets/film/spectra-loop.webp">
   <script defer src="demo.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="hero" id="top">
-    <div class="hero-art" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <nav class="nav" aria-label="Project navigation">
         <a class="brand" href="#top">SPECTRA</a>
         <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a></div>
       </nav>
+      <div class="hero-body">
       <div class="hero-copy">
         <p class="status">Under review</p>
         <h1>SPECTRA<span class="title-detail"><span class="sr-only">: </span>State-Conditioned Surface Transport for 3D Affordance Localization</span></h1>
@@ -38,6 +38,14 @@
           <a class="action primary" href="#demos"><span class="play-icon" aria-hidden="true"></span>Watch demos</a>
           <a class="action" href="#results">Benchmark results <span aria-hidden="true">↓</span></a>
         </div>
+      </div>
+      <figure class="hero-film">
+        <video id="hero-loop" width="1000" height="760" muted playsinline loop preload="none" poster="assets/film/spectra-loop.webp" data-src="assets/film/spectra-loop.mp4" aria-hidden="true"></video>
+        <figcaption class="loop-caption">
+          <span>Hat brim · grasp <span class="field-divider" aria-hidden="true">/</span> Vase interiors · contain<span class="sr-only">. SPECTRA’s predictions are shown first on the hat, then on the round and square vases.</span></span>
+          <button class="loop-toggle" type="button" aria-controls="hero-loop" hidden><span>Play animation</span></button>
+        </figcaption>
+      </figure>
       </div>
     </div>
   </header>
@@ -53,20 +61,26 @@
       <div class="wrap section">
         <div class="section-heading">
           <h2 id="demos-title">Demos</h2>
-          <p>Each 8-second clip shows a full camera orbit around a selected PIAD test object. Compare the responses of GEAL and SPECTRA with the ground truth for <em>grasp</em> and <em>contain</em> on the same 2,048 points.</p>
+          <p>The PIAD object studies compare GEAL and SPECTRA with the ground truth for <em>grasp</em> and <em>contain</em> on the same 2,048 points. A separate film shows where SPECTRA localizes <em>open</em> on a faucet and a microwave.</p>
         </div>
-        <div class="video-shell">
+        <nav class="film-links" aria-label="Demo sections">
+          <a href="#object-studies">Object studies</a>
+          <a href="#error-threshold-maps">Localization analysis</a>
+          <a href="#method-walkthrough">Method walkthrough</a>
+          <a href="#benchmark-curves">Benchmark curves</a>
+        </nav>
+        <div class="video-shell" id="object-studies">
           <div class="cases" role="group" aria-label="Choose a comparison video">
-            <a href="assets/turntables/751.mp4" data-case="751" aria-current="true">Hat <span>· Grasp · Seen</span></a>
-            <a href="assets/turntables/922.mp4" data-case="922">Vase <span>· Contain · Seen</span></a>
-            <a href="assets/turntables/172.mp4" data-case="172">Vase <span>· Contain · Unseen</span></a>
+            <a href="assets/film/751-study.mp4" data-case="751" aria-current="true">Hat <span>· Grasp · Seen</span></a>
+            <a href="assets/film/922-study.mp4" data-case="922">Vase <span>· Contain · Seen</span></a>
+            <a href="assets/film/172-study.mp4" data-case="172">Vase <span>· Contain · Unseen</span></a>
           </div>
           <figure>
             <p class="video-columns"><span>GEAL</span><strong>SPECTRA</strong><span>Ground truth</span></p>
-            <video id="turntable" width="1344" height="446" controls playsinline preload="none" poster="assets/turntables/751.webp" src="assets/turntables/751.mp4" aria-label="Rotating three-way comparison of the PIAD Seen hat for grasp">
-              <a href="assets/turntables/751.mp4">Open the hat comparison video.</a>
+            <video id="turntable" width="1680" height="560" controls playsinline preload="none" poster="assets/film/751-study.webp" src="assets/film/751-study.mp4" aria-label="Full-object and close-up comparison of the PIAD Seen hat for grasp">
+              <a href="assets/film/751-study.mp4">Open the hat comparison video.</a>
             </video>
-            <figcaption class="video-caption"><span id="video-caption" aria-live="polite">PIAD Seen · Hat · Grasp</span><span class="scale">Low <i aria-hidden="true"></i> High response</span></figcaption>
+            <figcaption class="video-caption"><span class="case-meta"><span id="video-caption" aria-live="polite">PIAD Seen · Hat · Grasp</span><a id="orbit-link" href="assets/turntables/751.mp4" aria-label="Full 360-degree orbit of the Seen hat">Full 360° orbit <span aria-hidden="true">↗</span></a></span><span class="scale">Low <i aria-hidden="true"></i> High response</span></figcaption>
           </figure>
         </div>
         <details class="inspector" id="examples">
@@ -86,6 +100,23 @@
             <img id="case-image" src="assets/751-spectra.webp" alt="SPECTRA highlights the annotated grasp region on a hat." loading="lazy" width="850" height="696">
           </div>
         </details>
+        <div class="film-heading" id="error-threshold-maps">
+          <h3>Localization analysis</h3>
+          <p>Trace overlap across cutoffs, examine pointwise errors, or compare the regions that support the action <em>open</em> on two different objects.</p>
+        </div>
+        <div class="video-shell">
+          <div class="cases diagnostics" role="group" aria-label="Choose a localization analysis video">
+            <a href="assets/film/thresholds.mp4" data-diagnostic="thresholds" aria-current="true">Response thresholds</a>
+            <a href="assets/film/errors.mp4" data-diagnostic="errors">Localization errors</a>
+            <a href="assets/film/open-affordance.mp4" data-diagnostic="open-affordance" data-height="810">“Open” on two objects</a>
+          </div>
+          <figure>
+            <video id="diagnostic-film" width="1440" height="720" controls playsinline preload="none" poster="assets/film/thresholds.webp" src="assets/film/thresholds.mp4" aria-label="Pointwise overlap over 20 response thresholds for an unseen vase" aria-describedby="diagnostic-caption">
+              <a href="assets/film/thresholds.mp4">Open the response-threshold video.</a>
+            </video>
+            <figcaption class="video-caption" id="diagnostic-caption" aria-live="polite">For the Unseen vase, the cutoff moves through all 20 prediction thresholds. At each cutoff, IoU measures overlap with the same annotated containment region.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -98,6 +129,13 @@
         <a href="assets/architecture.webp" aria-label="Open the architecture diagram at full size"><img src="assets/architecture.webp" loading="lazy" width="2100" height="1288" alt="SPECTRA architecture showing the input point hierarchy, the recurrent surface transport and reaction updates, and the decoder that predicts per-point responses."></a>
         <figcaption><span>State-conditioned surface transport and multi-threshold region supervision.</span><a href="assets/architecture.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
+      <details class="walkthrough" id="method-walkthrough">
+        <summary>Method walkthrough</summary>
+        <p>A guided view of the architecture diagram follows the point cloud and query through surface transport and decoding.</p>
+        <video width="1440" height="720" controls playsinline preload="none" poster="assets/film/method.webp" src="assets/film/method.mp4" aria-label="Schematic walkthrough of the SPECTRA architecture">
+          <a href="assets/film/method.mp4">Open the method walkthrough.</a>
+        </video>
+      </details>
     </section>
 
     <section class="band results-band" id="results" aria-labelledby="results-title">
@@ -105,7 +143,7 @@
         <h2 id="results-title">Benchmark results</h2>
         <p class="results-intro">SPECTRA gains <strong>4.01 to 5.94 percentage points</strong> in test aIoU over released GEAL across LASO and PIAD. Both methods use the same evaluator.</p>
         <table>
-          <caption>Test aIoU (%) <span>Higher is better ↑</span></caption>
+          <caption>Released GEAL and SPECTRA · Test aIoU (%) <span>Higher is better ↑</span></caption>
           <thead><tr><th scope="col">Setting</th><th scope="col">GEAL</th><th scope="col" class="ours">SPECTRA</th><th scope="col">Gain (pp)</th></tr></thead>
           <tbody>
             <tr><th scope="row">LASO Seen</th><td>22.47</td><td class="ours">28.41</td><td>+5.94</td></tr>
@@ -115,6 +153,76 @@
           </tbody>
         </table>
         <p class="table-note">Each SPECTRA entry reports one run and checkpoint selected by validation aIoU. Test aIoU averages overlap over 20 prediction thresholds.</p>
+      </div>
+      <div class="wrap benchmark-full">
+        <div class="section-heading">
+          <h3>Comparison across methods</h3>
+          <p>SPECTRA has the highest reported overlap among the listed methods on all four splits. It also leads PIAD in AUC on both Seen (88.50%) and Unseen (78.50%).</p>
+        </div>
+        <div class="datasets">
+          <details class="dataset" id="laso-results" open>
+            <summary>LASO<span>10 methods</span></summary>
+            <div class="dataset-body">
+              <input type="checkbox" class="metric-toggle" id="all-laso">
+              <label for="all-laso">Show AUC, SIM and MAE</label>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="LASO method comparison">
+                <table>
+                  <caption class="sr-only">LASO Seen and Unseen method comparison</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Seen<small>aIoU/mIoU (%) ↑</small></th><th scope="col">Unseen<small>aIoU/mIoU (%) ↑</small></th><th scope="col" class="extra">Seen<small>AUC (%) ↑</small></th><th scope="col" class="extra">Unseen<small>AUC (%) ↑</small></th><th scope="col" class="extra">Seen<small>SIM ↑</small></th><th scope="col" class="extra">Unseen<small>SIM ↑</small></th><th scope="col" class="extra">Seen<small>MAE ↓</small></th><th scope="col" class="extra">Unseen<small>MAE ↓</small></th></tr></thead>
+                  <tbody>
+                  <tr class="spectra-row"><th scope="row">SPECTRA</th><td><strong>28.41</strong></td><td><strong>21.89</strong></td><td class="extra">87.53</td><td class="extra">80.76</td><td class="extra">0.5888</td><td class="extra">0.5316</td><td class="extra">0.1057</td><td class="extra">0.1110</td></tr>
+                  <tr><th scope="row">3D-SPS</th><td>11.40</td><td>7.90</td><td class="extra">76.20</td><td class="extra">68.80</td><td class="extra">0.4330</td><td class="extra">0.4020</td><td class="extra">0.1380</td><td class="extra">0.1580</td></tr>
+                  <tr><th scope="row">ReferTrans</th><td>13.70</td><td>10.20</td><td class="extra">79.80</td><td class="extra">69.10</td><td class="extra">0.4970</td><td class="extra">0.4320</td><td class="extra">0.1240</td><td class="extra">0.1450</td></tr>
+                  <tr><th scope="row">ReLA</th><td>15.20</td><td>10.70</td><td class="extra">78.90</td><td class="extra">69.70</td><td class="extra">0.5320</td><td class="extra">0.4290</td><td class="extra">0.1180</td><td class="extra">0.1440</td></tr>
+                  <tr><th scope="row">IAGNet</th><td>17.80</td><td>12.90</td><td class="extra">82.30</td><td class="extra">77.80</td><td class="extra">0.5610</td><td class="extra">0.4430</td><td class="extra">0.1090</td><td class="extra">0.1290</td></tr>
+                  <tr><th scope="row">PointRefer</th><td>20.80</td><td>14.60</td><td class="extra">87.30</td><td class="extra">80.20</td><td class="extra">0.6290</td><td class="extra">0.5070</td><td class="extra">0.0930</td><td class="extra">0.1190</td></tr>
+                  <tr><th scope="row">GEAL (reported)</th><td>22.00</td><td>16.70</td><td class="extra">86.70</td><td class="extra">80.90</td><td class="extra">0.6340</td><td class="extra">0.5670</td><td class="extra">0.0920</td><td class="extra">0.1060</td></tr>
+                  <tr><th scope="row">GLANCE</th><td>23.30</td><td>18.70</td><td class="extra">88.10</td><td class="extra">81.70</td><td class="extra">0.6320</td><td class="extra">0.5320</td><td class="extra"><strong>0.0890</strong></td><td class="extra">0.1120</td></tr>
+                  <tr><th scope="row">ViSPLA</th><td>22.80</td><td>17.10</td><td class="extra">87.30</td><td class="extra">81.50</td><td class="extra">0.6510</td><td class="extra">0.5710</td><td class="extra">0.0900</td><td class="extra"><strong>0.1030</strong></td></tr>
+                  <tr><th scope="row">CMAT</th><td>21.70</td><td>17.50</td><td class="extra"><strong>88.20</strong></td><td class="extra"><strong>82.90</strong></td><td class="extra"><strong>0.6810</strong></td><td class="extra"><strong>0.6250</strong></td><td class="extra">0.0960</td><td class="extra">0.1120</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Overlap follows each study’s aIoU or mIoU convention. GEAL (reported) is the published LASO row. Baseline results are from <a href="https://doi.org/10.1109/ICCV51701.2025.02120">GLANCE</a>, <a href="https://doi.org/10.52202/085713-2204">ViSPLA</a> and <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Unlocking_3D_Affordance_Segmentation_with_2D_Semantic_Knowledge_CVPR_2026_paper.html">CMAT</a>.</p>
+            </div>
+          </details>
+          <details class="dataset" id="piad-results">
+            <summary>PIAD<span>13 methods</span></summary>
+            <div class="dataset-body">
+              <input type="checkbox" class="metric-toggle" id="all-piad">
+              <label for="all-piad">Show AUC, SIM and MAE</label>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="PIAD method comparison">
+                <table>
+                  <caption class="sr-only">PIAD Seen and Unseen method comparison</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Seen<small>aIoU (%) ↑</small></th><th scope="col">Unseen<small>aIoU (%) ↑</small></th><th scope="col" class="extra">Seen<small>AUC (%) ↑</small></th><th scope="col" class="extra">Unseen<small>AUC (%) ↑</small></th><th scope="col" class="extra">Seen<small>SIM ↑</small></th><th scope="col" class="extra">Unseen<small>SIM ↑</small></th><th scope="col" class="extra">Seen<small>MAE ↓</small></th><th scope="col" class="extra">Unseen<small>MAE ↓</small></th></tr></thead>
+                  <tbody>
+                  <tr class="spectra-row"><th scope="row">SPECTRA</th><td><strong>29.31</strong></td><td><strong>13.15</strong></td><td class="extra"><strong>88.50</strong></td><td class="extra"><strong>78.50</strong></td><td class="extra">0.5556</td><td class="extra">0.3985</td><td class="extra">0.0935</td><td class="extra">0.1006</td></tr>
+                  <tr><th scope="row">MBDF</th><td>9.30</td><td>4.20</td><td class="extra">74.90</td><td class="extra">58.20</td><td class="extra">0.4150</td><td class="extra">0.3250</td><td class="extra">0.1430</td><td class="extra">0.2130</td></tr>
+                  <tr><th scope="row">PMF</th><td>10.10</td><td>4.70</td><td class="extra">75.10</td><td class="extra">60.30</td><td class="extra">0.4250</td><td class="extra">0.3300</td><td class="extra">0.1410</td><td class="extra">0.2110</td></tr>
+                  <tr><th scope="row">FRCNN</th><td>12.00</td><td>5.10</td><td class="extra">76.10</td><td class="extra">61.90</td><td class="extra">0.4290</td><td class="extra">0.3320</td><td class="extra">0.1360</td><td class="extra">0.1950</td></tr>
+                  <tr><th scope="row">ILN</th><td>11.50</td><td>4.70</td><td class="extra">75.80</td><td class="extra">59.70</td><td class="extra">0.4270</td><td class="extra">0.3250</td><td class="extra">0.1370</td><td class="extra">0.2070</td></tr>
+                  <tr><th scope="row">PFusion</th><td>12.30</td><td>5.30</td><td class="extra">77.50</td><td class="extra">61.90</td><td class="extra">0.4320</td><td class="extra">0.3300</td><td class="extra">0.1350</td><td class="extra">0.1930</td></tr>
+                  <tr><th scope="row">XMF</th><td>12.90</td><td>5.70</td><td class="extra">78.20</td><td class="extra">62.60</td><td class="extra">0.4410</td><td class="extra">0.3420</td><td class="extra">0.1270</td><td class="extra">0.1880</td></tr>
+                  <tr><th scope="row">IAGNet (RGB)</th><td>21.32</td><td>8.70</td><td class="extra">85.35</td><td class="extra">73.66</td><td class="extra">0.5655</td><td class="extra">0.3831</td><td class="extra">0.0881</td><td class="extra">0.1173</td></tr>
+                  <tr><th scope="row">PointRefer</th><td>19.70</td><td>8.00</td><td class="extra">84.20</td><td class="extra">69.20</td><td class="extra">0.5900</td><td class="extra">0.3860</td><td class="extra">0.0960</td><td class="extra">0.1180</td></tr>
+                  <tr><th scope="row">GEAL (released)</th><td>23.92</td><td>9.14</td><td class="extra">86.58</td><td class="extra">74.79</td><td class="extra">0.5922</td><td class="extra">0.3555</td><td class="extra"><strong>0.0869</strong></td><td class="extra"><strong>0.0946</strong></td></tr>
+                  <tr><th scope="row">3DAffLLM</th><td>21.50</td><td>7.40</td><td class="extra">82.60</td><td class="extra">71.00</td><td class="extra">0.6430</td><td class="extra">0.4130</td><td class="extra">0.1040</td><td class="extra">0.1150</td></tr>
+                  <tr><th scope="row">ViSPLA</th><td>23.10</td><td>9.20</td><td class="extra">85.80</td><td class="extra">73.10</td><td class="extra">0.6640</td><td class="extra"><strong>0.4310</strong></td><td class="extra">0.0890</td><td class="extra">0.0990</td></tr>
+                  <tr><th scope="row">CMAT</th><td>21.40</td><td>8.40</td><td class="extra">88.00</td><td class="extra">74.80</td><td class="extra"><strong>0.7250</strong></td><td class="extra">0.4260</td><td class="extra">0.0990</td><td class="extra">0.1250</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">GEAL (released) and IAGNet were evaluated on the same official test annotations as SPECTRA. IAGNet uses RGB input. The remaining comparator values are from <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Lu_GEAL_Generalizable_3D_Affordance_Learning_with_Cross-Modal_Consistency_CVPR_2025_paper.html">GEAL</a>, <a href="https://doi.org/10.52202/085713-2204">ViSPLA</a> and <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Unlocking_3D_Affordance_Segmentation_with_2D_Semantic_Knowledge_CVPR_2026_paper.html">CMAT</a>.</p>
+            </div>
+          </details>
+        </div>
+        <details class="walkthrough benchmark-film" id="benchmark-curves">
+          <summary>Watch the PIAD benchmark threshold sweep</summary>
+          <p>Mean IoU over 965 Seen and 926 Unseen test annotations with nonempty targets. The curves span 20 cutoffs from 0 to 1. SPECTRA leads GEAL at all 18 interior cutoffs on Seen and 17 of 18 on Unseen.</p>
+          <video width="1440" height="720" controls playsinline preload="none" poster="assets/film/benchmark-curves.webp" src="assets/film/benchmark-curves.mp4" aria-label="Aggregate PIAD Seen and Unseen IoU curves for SPECTRA and GEAL across 20 thresholds">
+            <a href="assets/film/benchmark-curves.mp4">Open the benchmark threshold sweep.</a>
+          </video>
+        </details>
       </div>
     </section>
   </main>
